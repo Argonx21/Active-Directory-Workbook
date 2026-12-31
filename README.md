@@ -171,6 +171,11 @@ nxc smb dc1.corp.local -u '' -p '' --pass-pol
 
 # RID brute force (find users even when null sessions are restricted)
 nxc smb dc1.corp.local -u '' -p '' --rid-brute 10000
+
+# If "NetBIOSTimeout on target 10.129.234.44: The NETBIOS connection with the remote host timed out." occured use below "--smb-timeout 30" flag.
+Eg.
+nxc smb DC.retro.vl -u 'guest' -p '' --shares --smb-timeout 30
+
 ```
 
 **Authenticated enumeration (low-priv domain user):**
